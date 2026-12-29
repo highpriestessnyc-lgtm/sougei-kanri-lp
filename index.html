@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>送迎管理｜放課後等デイサービスの送迎記録・金額計算アプリ</title>
+<meta name="description" content="放課後等デイサービスの送迎記録をタップ4回で。滞在時間から区分・単位数・金額を自動計算し、月次集計と国保連様式第二入力用CSVまで。初期設定98,000円・月額運営15,000円。事業所ごとのログイン制。">
+<style>
+:root{--ink:#0b1c22;--panel:#12303a;--line:#1f4a57;--teal:#2ee6c8;--yellow:#ffe600;--orange:#ff8a2a;--white:#fff;--muted:#c2d8de}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--ink);color:var(--white);line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(11,28,34,.92);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:900;font-size:20px}.logo span{color:var(--teal)}
+.cta{display:inline-block;background:var(--yellow);color:#0b1c22;font-weight:900;padding:14px 28px;border-radius:999px;text-decoration:none;font-size:16px}
+.cta.small{padding:9px 18px;font-size:14px}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.3;font-weight:900}
+.hero h1 .y{color:var(--yellow)}.hero h1 .g{color:var(--teal)}
+.hero p{color:var(--muted);font-size:clamp(15px,2.4vw,19px);margin:20px auto;max-width:780px}
+.hero img{width:100%;border-radius:18px;border:1px solid var(--line);margin-top:28px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}
+section{padding:52px 0}
+h2{font-size:clamp(24px,4.4vw,36px);font-weight:900;text-align:center;margin-bottom:14px}
+.lead{text-align:center;color:var(--muted);max-width:780px;margin:0 auto 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:18px;margin-bottom:8px;color:var(--teal)}
+.card p{color:var(--muted);font-size:15px}
+.price{background:var(--panel);border:2px solid var(--teal);border-radius:20px;padding:36px 28px;text-align:center}
+.price .big{font-size:clamp(24px,5vw,40px);font-weight:900;color:var(--yellow);margin:10px 0 18px}
+.price ul{text-align:left;max-width:640px;margin:0 auto;color:var(--muted);padding-left:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.step .n{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:10px}
+.step p{color:var(--muted);font-size:14px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--muted);margin-top:8px;font-size:15px}
+.note{color:var(--muted);font-size:13px;text-align:center;margin-top:18px}
+.final{text-align:center;padding:64px 0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">送迎<span>管理</span></div><a class="cta small" href="mailto:high.priestess.nyc@gmail.com?subject=%E9%80%81%E8%BF%8E%E7%AE%A1%E7%90%86%E3%83%87%E3%83%A2%E5%B8%8C%E6%9C%9B">デモ希望はこちら</a></div></header>
+
+<div class="wrap hero">
+<h1>送迎記録、<span class="y">タップ4回</span>で完了。<br>月末の集計まで<span class="g">自動</span>で。</h1>
+<p>放課後等デイサービスの「お迎え・到着・出発・完了」をスマホで打刻。滞在時間から区分・単位数・金額を自動計算し、月次集計と国保連 様式第二入力用CSVまで一気に作れます。紙の記録表と手計算の月末作業をなくしましょう。</p>
+<div class="badges"><span class="badge">事業所ごとのログイン制</span><span class="badge">初期設定 98,000円</span><span class="badge">月額運営 15,000円</span><span class="badge">デモ相談可</span></div>
+<img src="hero.jpg" alt="送迎管理 タップ4回で記録完了！ 初期98,000円 月額15,000円">
+</div>
+
+<section><div class="wrap">
+<h2>こんな月末、続いていませんか</h2>
+<p class="lead">送迎そのものより、記録と集計に時間が取られていませんか。</p>
+<div class="grid">
+<div class="card"><h3>紙の記録表を転記</h3><p>車の中で書いた時刻を、事務所で表計算に打ち直す。二度手間と転記ミスの温床です。</p></div>
+<div class="card"><h3>区分判定が手計算</h3><p>滞在時間から区分1〜3を判定し、定員区分ごとの単位数と金額を計算。境界の90分・180分で迷います。</p></div>
+<div class="card"><h3>送迎加算の数え漏れ</h3><p>迎え・送りの回数を児童ごとに数える作業は、月末にまとめてやると必ず漏れが出ます。</p></div>
+<div class="card"><h3>上限月額の適用</h3><p>利用者負担上限月額を児童ごとに適用して、国保請求額と利用者負担額を分ける計算が重い。</p></div>
+<div class="card"><h3>スタッフで記録がバラバラ</h3><p>書く人によって時刻の書き方が違い、後から確認できない。記録の形をそろえたい。</p></div>
+<div class="card"><h3>高額な一体型は重い</h3><p>請求・支援記録まで含む一体型は月額も高く、まず送迎だけデジタル化したい事業所には過剰です。</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>できること</h2>
+<p class="lead">送迎の打刻から月次集計まで、現場の流れそのままに。</p>
+<div class="grid">
+<div class="card"><h3>タップ4回で打刻</h3><p>利用者ごとに「ピックアップ／センター到着／帰宅出発／送迎完了」をタップ。時刻がそのまま記録になります。</p></div>
+<div class="card"><h3>区分・金額を自動計算</h3><p>滞在時間から区分（1〜3）と単位数・金額を自動計算。定員10人以下／11〜20人／21人以上、一般・医療的ケア・重心型の単位数表に対応し、設定で変更もできます。</p></div>
+<div class="card"><h3>送迎パターン対応</h3><p>往復・家／往復・学校／迎えのみ／帰りのみ／送迎なしを利用者ごと・日ごとに選択。送迎加算（54単位／片道）と実費方式のどちらにも対応します。</p></div>
+<div class="card"><h3>月次集計・上限適用</h3><p>月次で利用者負担上限月額を適用し、国保請求額・利用者負担額を自動集計します。</p></div>
+<div class="card"><h3>CSV出力</h3><p>日次記録CSV、月次請求まとめCSV、国保連 様式第二への入力用CSVを出力。転記作業を減らせます。</p></div>
+<div class="card"><h3>校舎ごとに管理</h3><p>校舎ごとの絞り込み表示、利用者の追加・編集・表示順変更。複数校舎の運用にも対応します。</p></div>
+<div class="card"><h3>クラウド保存・複数端末</h3><p>事業所ごとのログイン制で、データはクラウドに保存。現場のスマホと事務所のパソコンで同じ記録を見られます。</p></div>
+<div class="card"><h3>設定は事業所仕様に</h3><p>事業所名・校舎名・定員区分・地域単価・送迎方式・サービスコードを、貴事業所の届出に合わせて設定します。</p></div>
+</div>
+<p class="note">本アプリは送迎記録と集計の補助ツールです。国保連への電子請求そのものは行いません。対応する加算は送迎加算です。その他の加算への対応はご相談ください。請求金額は必ず貴事業所で最終確認をお願いします。</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>料金</h2>
+<p class="lead">初期設定費用＋月額運営費です。まずデモで実際の流れをご確認ください。</p>
+<div class="price">
+<div>放課後等デイサービス向け 送迎管理</div>
+<div class="big">初期 98,000円 ／ 月額運営 15,000円</div>
+<ul>
+<li>初期設定費用：事業所名・校舎名・定員区分・地域単価・送迎方式の設定、利用者初期登録の補助、ログインID発行、使い方のご説明</li>
+<li>月額運営費：1事業所15,000円（校舎追加 +5,000円／校舎）</li>
+<li>月額運営に含む：クラウド保存・バックアップ、複数端末共有、問い合わせ対応、報酬改定時の単位数・コード更新</li>
+<li>含まないもの：国保連への電子請求・送信、その他加算対応の追加、印刷帳票の追加、他システム連携（別途お見積もり）</li>
+</ul>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>導入の流れ</h2>
+<p class="lead">デモ確認から運用開始まで、こちらで設定を代行します。</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>お問い合わせ</h3><p>校舎数・利用者数の目安・送迎方式をお知らせください</p></div>
+<div class="step"><div class="n">2</div><h3>デモ確認</h3><p>ダミーデータで打刻から月次集計までの流れをご確認</p></div>
+<div class="step"><div class="n">3</div><h3>初期設定</h3><p>事業所仕様に設定し、ログインIDを発行します</p></div>
+<div class="step"><div class="n">4</div><h3>使い方説明</h3><p>現場スタッフ向けに操作をご説明します</p></div>
+<div class="step"><div class="n">5</div><h3>運用開始</h3><p>その日からタップ打刻で記録開始</p></div>
+</div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+<h2>よくある質問</h2>
+<details><summary>国保連への請求までできますか？</summary><p>電子請求・送信そのものは行いません。様式第二への入力用CSVまで出力しますので、請求ソフトや簡易入力への転記を大幅に減らせます。</p></details>
+<details><summary>対応する加算は？</summary><p>送迎加算に対応しています。欠席時対応や専門的支援など、その他の加算はご相談ください。</p></details>
+<details><summary>個人情報の扱いは？</summary><p>事業所ごとのログイン制で、他事業所のデータは見られません。初期設定はダミーデータで行い、実在の利用者情報は貴事業所で入力していただきます。</p></details>
+<details><summary>スマホだけで使えますか？</summary><p>はい。現場はスマホで打刻、事務所はパソコンで集計、という使い分けができます。</p></details>
+<details><summary>単位数や単価が変わったら？</summary><p>設定画面で変更できます。報酬改定時の単位数・コード更新は月額運営費に含まれます。</p></details>
+</div></section>
+
+<div class="wrap final">
+<h2>まずデモで、月末がどう変わるか見てください</h2>
+<p class="lead">校舎数と利用者数の目安を添えてご連絡ください。デモのご案内を返信します。</p>
+<a class="cta" href="mailto:high.priestess.nyc@gmail.com?subject=%E9%80%81%E8%BF%8E%E7%AE%A1%E7%90%86%E3%83%87%E3%83%A2%E5%B8%8C%E6%9C%9B&body=%E4%BA%8B%E6%A5%AD%E6%89%80%E5%90%8D%EF%BC%9A%0A%E6%A0%A1%E8%88%8E%E6%95%B0%EF%BC%9A%0A%E5%88%A9%E7%94%A8%E8%80%85%E6%95%B0%E3%81%AE%E7%9B%AE%E5%AE%89%EF%BC%9A">デモを希望する</a>
+</div>
+
+<footer><div class="wrap">M3S Works　代表 佐藤真二<br>〒890-0031 鹿児島県鹿児島市武岡1丁目14-3<br>high.priestess.nyc@gmail.com</div></footer>
+</body>
+</html>
